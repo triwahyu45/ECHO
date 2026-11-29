@@ -1,0 +1,56 @@
+---
+name: ECHO
+description: Zero-key Royalty-Free Music & Non-Copyright Audio Vault CLI aggregating YouTube Audio Library (via yt-dlp), Openverse Audio API (5.2M+ CC0/CC-BY), Internet Archive CC0/Public Domain, and Wikimedia Commons with license filtering, automatic YouTube CREDITS.txt attribution generation, and ffprobe audio verification.
+---
+
+# Echo — Zero-Key Non-Copyright Music & Audio Vault
+
+CLI-first royalty-free music & background audio finder/downloader (**0 MCP token overhead**, **0 API keys**, **Python 3.10+ stdlib**). Pairs with **`SONIC`** for `-14 LUFS` mastering & BGM ducking.
+
+---
+
+## Quick Commands (`scripts/audio_vault.py`)
+
+```bash
+# Search across YouTube Audio Library + Openverse + Internet Archive + Wikimedia
+python -B scripts/audio_vault.py search "lofi chill study" --source all --limit 5
+
+# Search strictly CC0 / Public Domain (zero attribution required)
+python -B scripts/audio_vault.py search "cinematic ambient" --source openverse --license cc0 --limit 5
+
+# Search YouTube Audio Library & No-Copyright channels via yt-dlp
+python -B scripts/audio_vault.py search "upbeat tech corporate" --source yt-audio --limit 5
+
+# Download track + auto-generate YouTube CREDITS.txt attribution file
+python -B scripts/audio_vault.py download "<TRACK_URL>" --out ./bgm --format wav --credits
+```
+
+---
+
+## 4 Verified Zero-Key Sources
+
+| Source Flag | Catalog | License Scope | Best For |
+| :--- | :--- | :--- | :--- |
+| `yt-audio` | **YouTube Audio Library** & NCS/No-Copyright channels (`yt-dlp`) | Free-to-use / CC-BY (check description) | Modern vlog, tech, cinematic, lo-fi, upbeat BGM |
+| `openverse` | **Openverse Audio API** (5.2M+ tracks) | `cc0`, `pdm`, `by`, `by-sa` | Direct-download CC0/CC-BY BGM, loops, & foley |
+| `archive` | **Internet Archive Audio** | `publicdomain`, `cc0` | Retro, orchestral, ambient, synth, & long beds |
+| `wikimedia` | **Wikimedia Commons Audio** | `cc0`, `pd`, `cc-by` | Classical, acoustic instruments, & field recordings |
+
+See [`references/sources-and-licenses.md`](references/sources-and-licenses.md) for license compliance rules, YouTube Content ID safety, and `SONIC` mastering handoff.
+
+---
+
+## Non-Negotiable License & Safety Rules
+
+1. **Commercial-Safe Default**: Default to `cc0` / `pdm` / `by` (never pull `NC` Non-Commercial or `ND` No-Derivatives tracks for monetized YouTube/client videos).
+2. **Always Generate `CREDITS.txt`**: For any `CC-BY` or YouTube Audio Library attribution-required track, run `--credits` so exact artist, title, source URL, and license text are ready to paste into the YouTube description.
+3. **Host Allowlist Only**: `audio_vault.py` only downloads from verified public audio hosts (refuses arbitrary local/private URLs).
+4. **Handoff to `SONIC` for Mixing**: Never drop raw downloaded BGM straight into a video at 100% volume—duck under narration and master to `-14 LUFS` via `SONIC`.
+
+---
+
+## Mandatory Self-Audit & Revise-Before-Delivery Gate
+
+Before delivering any downloaded BGM track or editing `audio_vault.py`:
+1. Run `ffprobe` on every downloaded file to verify a valid audio stream, non-zero duration, and target sample rate/format (`wav`/`mp3`).
+2. Confirm `CREDITS.txt` matches the exact license of every `CC-BY` track used; run `python -B tests/test_echo.py` after any script change.
