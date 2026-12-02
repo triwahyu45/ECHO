@@ -1,6 +1,6 @@
 ---
 name: ECHO
-description: Zero-key Royalty-Free Music & Non-Copyright Audio Vault CLI aggregating YouTube Audio Library (via yt-dlp), Openverse Audio API (5.2M+ CC0/CC-BY), Internet Archive CC0/Public Domain, and Wikimedia Commons with license filtering, automatic YouTube CREDITS.txt attribution generation, and ffprobe audio verification.
+description: Zero-key Royalty-Free Music & Non-Copyright Audio Vault CLI (YouTube Audio Library, Openverse, Internet Archive, Wikimedia) with license filtering, CREDITS.txt, & ffprobe QA.
 ---
 
 # Echo — Zero-Key Non-Copyright Music & Audio Vault
