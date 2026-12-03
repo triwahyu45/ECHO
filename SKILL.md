@@ -1,6 +1,8 @@
 ---
-name: ECHO
-description: Zero-key Royalty-Free Music & Non-Copyright Audio Vault CLI (YouTube Audio Library, Openverse, Internet Archive, Wikimedia) with license filtering, CREDITS.txt, & ffprobe QA.
+name: echo
+description: Zero-key Royalty-Free Music & Non-Copyright Audio Vault CLI sourcing YouTube Audio Library, Openverse, Internet Archive, and Wikimedia with license filtering, CREDITS.txt generation, and ffprobe QA. Use when finding or auditing royalty-free background music. Do NOT use for TTS voiceovers or SFX mixing (use sonic).
+license: MIT
+compatibility: Python 3.10+, FFmpeg/ffprobe (zero API keys)
 ---
 
 # Echo — Zero-Key Non-Copyright Music & Audio Vault
