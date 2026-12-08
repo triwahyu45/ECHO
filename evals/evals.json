@@ -1,0 +1,46 @@
+{
+  "skill_name": "echo",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Carikan 5 lagu latar belakang (BGM) lofi chill bebas royalti berlisensi CC0 / Public Domain dari YouTube Audio Library, Openverse, atau Internet Archive tanpa API key.",
+      "expected_trigger": "echo"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Download track musik non-copyright dari Openverse ke format WAV lalu buatkan file CREDITS.txt atribusi YouTube otomatis dan audit stream-nya pakai ffprobe.",
+      "expected_trigger": "echo"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Cari katalog musik ambient sinematik bebas hak cipta dari Wikimedia dan Internet Archive memakai audio_vault.py CLI serta filter lisensi yang aman untuk monetisasi YouTube.",
+      "expected_trigger": "echo"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Buat voiceover Bahasa Indonesia pakai Edge TTS, pasang efek suara foley, dan lakukan sidechain ducking + mastering ke -14 LUFS.",
+      "expected_alternatives": [
+        "sonic"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Audit judul, thumbnail, dan grafik retensi video YouTube channel saya pakai CLI Python.",
+      "expected_alternatives": [
+        "signal"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 4 sumber katalog zero-key di ECHO dan perintah CLI untuk download musik disertai pembuatan CREDITS.txt.",
+      "expected_output": "4 sumber zero-key: YouTube Audio Library/NCS (yt-audio), Openverse, Internet Archive, dan Wikimedia; download memakai python -B scripts/audio_vault.py download <URL> --out ./bgm --format wav --credits serta verifikasi ffprobe."
+    }
+  ]
+}
