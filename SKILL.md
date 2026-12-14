@@ -56,3 +56,7 @@ See [`references/sources-and-licenses.md`](references/sources-and-licenses.md) f
 Before delivering any downloaded BGM track or editing `audio_vault.py`:
 1. Run `ffprobe` on every downloaded file to verify a valid audio stream, non-zero duration, and target sample rate/format (`wav`/`mp3`).
 2. Confirm `CREDITS.txt` matches the exact license of every `CC-BY` track used; run `python -B tests/test_echo.py` after any script change.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill ECHO --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
