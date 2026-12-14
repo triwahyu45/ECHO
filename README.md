@@ -1,5 +1,7 @@
 # ECHO — Zero-Key Non-Copyright Music & Audio Vault
 
+![ECHO Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_echo.jpg)
+
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. One-command royalty-free music & non-copyright audio search/downloader aggregating **YouTube Audio Library** (`yt-dlp`), **Openverse** (5.2M+ CC0/CC-BY tracks), **Internet Archive** (CC0/Public Domain), and **Wikimedia Commons** — with automatic YouTube `CREDITS.txt` attribution and `ffprobe` verification. **CLI-first (0 MCP token overhead, 0 API keys).**
 
 ---
