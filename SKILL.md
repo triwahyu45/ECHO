@@ -57,6 +57,8 @@ Before delivering any downloaded BGM track or editing `audio_vault.py`:
 1. Run `ffprobe` on every downloaded file to verify a valid audio stream, non-zero duration, and target sample rate/format (`wav`/`mp3`).
 2. Confirm `CREDITS.txt` matches the exact license of every `CC-BY` track used; run `python -B tests/test_echo.py` after any script change.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).

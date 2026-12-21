@@ -40,3 +40,7 @@ git clone https://github.com/triwahyu45/ECHO.git ~/.claude/skills/ECHO
 ## When to Trigger / Search Keywords
 
 `echo`, `youtube audio library`, `no copyright music`, `non copyright song`, `royalty free music`, `lagu gratis`, `bgm gratis`, `cc0 music`, `openverse audio`, `audio vault`, `backsound`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
