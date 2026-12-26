@@ -8,6 +8,7 @@ compatibility: Python 3.10+, FFmpeg/ffprobe (zero API keys)
 # Echo — Zero-Key Non-Copyright Music & Audio Vault
 
 CLI-first royalty-free music & background audio finder/downloader (**0 MCP token overhead**, **0 API keys**, **Python 3.10+ stdlib**). Pairs with **`SONIC`** for `-14 LUFS` mastering & BGM ducking.
+- **Golden Starter**: [`templates/audio_vault_query.json`](templates/audio_vault_query.json) (multi-source CC0/CC-BY query, BPM/mood filter, loudness target & `CREDITS.txt` schema).
 
 ---
 
@@ -50,6 +51,25 @@ See [`references/sources-and-licenses.md`](references/sources-and-licenses.md) f
 4. **Handoff to `SONIC` for Mixing**: Never drop raw downloaded BGM straight into a video at 100% volume—duck under narration and master to `-14 LUFS` via `SONIC`.
 
 ---
+
+## Quick Workflow
+
+1. Copy [`templates/audio_vault_query.json`](templates/audio_vault_query.json) and set mood, BPM range, and license allowlist (`cc0` / `pdm` / `cc-by`).
+2. Search with `python -B scripts/audio_vault.py search "<mood>" --source all --license cc0 --limit 5`.
+3. Download the chosen track with `--credits` to emit `CREDITS.txt` alongside the audio file.
+4. Probe the file with `ffprobe`, then hand off to `SONIC` for narration ducking and `-14 LUFS` mastering.
+
+## Top Pitfalls
+
+- Pulling `NC` (Non-Commercial) or `ND` (No-Derivatives) tracks for monetized YouTube/client videos.
+- Skipping `--credits` on `CC-BY` tracks and losing required artist/license attribution text.
+- Dropping raw downloaded BGM at full volume under speech instead of ducking via `SONIC`.
+- Treating a search result title as proof of license without checking the actual source metadata.
+
+## Example Prompt → Output
+
+- **Prompt:** "Find a calm CC0 ambient loop for a 90s coding demo and save credits."
+- **Output:** `python -B scripts/audio_vault.py search "calm ambient" --source openverse --license cc0 --limit 5` → downloaded `assets/bgm/<track>.wav` + `assets/bgm/CREDITS.txt` + `ffprobe` duration/stream check.
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
