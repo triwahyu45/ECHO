@@ -1,0 +1,13 @@
+{
+  "mood": "calm focus cinematic",
+  "bpm_range": [78, 105],
+  "duration_min_sec": 60,
+  "allowed_licenses": ["CC0", "CC-BY-4.0", "YouTube-Audio-Library"],
+  "exclude_vocals": true,
+  "sources": ["openverse", "internet-archive", "wikimedia"],
+  "output": {
+    "audio_dir": "assets/bgm",
+    "credits_file": "assets/bgm/CREDITS.txt",
+    "loudness_target_lufs": -16
+  }
+}
