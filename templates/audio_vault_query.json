@@ -1,13 +1,50 @@
 {
+  "schema_version": "1.0",
+  "query": "calm focus cinematic instrumental",
   "mood": "calm focus cinematic",
-  "bpm_range": [78, 105],
-  "duration_min_sec": 60,
-  "allowed_licenses": ["CC0", "CC-BY-4.0", "YouTube-Audio-Library"],
+  "bpm_range": [78, 108],
+  "duration_range_sec": [60, 240],
   "exclude_vocals": true,
-  "sources": ["openverse", "internet-archive", "wikimedia"],
+  "allowed_licenses": [
+    "cc0",
+    "pdm",
+    "cc-by-4.0",
+    "youtube-audio-library"
+  ],
+  "blocked_license_terms": ["nc", "nd", "non-commercial", "no-derivatives"],
+  "sources": [
+    {
+      "id": "openverse",
+      "enabled": true,
+      "limit": 5,
+      "filters": { "mature": false, "license_type": "commercial" }
+    },
+    {
+      "id": "yt-audio",
+      "enabled": true,
+      "limit": 5,
+      "filters": { "prefer_no_attribution": false }
+    },
+    {
+      "id": "archive",
+      "enabled": true,
+      "limit": 3,
+      "filters": { "collection": "audio" }
+    },
+    {
+      "id": "wikimedia",
+      "enabled": true,
+      "limit": 3,
+      "filters": { "mime_prefix": "audio/" }
+    }
+  ],
   "output": {
     "audio_dir": "assets/bgm",
+    "format": "wav",
+    "sample_rate_hz": 48000,
+    "loudness_target_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
     "credits_file": "assets/bgm/CREDITS.txt",
-    "loudness_target_lufs": -16
+    "credits_template": "Track: {title} | Artist: {artist} | License: {license} | Source: {source_url}"
   }
 }
