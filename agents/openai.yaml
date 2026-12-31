@@ -1,0 +1,4 @@
+interface:
+  display_name: "ECHO"
+  short_description: "Find and work with licensed music, stems, and loops."
+  brand_color: "#F59E0B"
